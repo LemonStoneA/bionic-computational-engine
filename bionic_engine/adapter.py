@@ -1,0 +1,1 @@
+adapter_content_here
