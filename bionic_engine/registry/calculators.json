@@ -1,0 +1,416 @@
+{
+  "version": "2.0.0",
+  "engine": "Bionic Computational Engine",
+  "categories": [
+    {
+      "id": "hardware_performance",
+      "label": "Hardware Performance",
+      "calculators": [
+        {
+          "id": "cpu_gpu_performance",
+          "name": "Cpu Gpu Performance",
+          "tier": "Expert",
+          "module": "bionic_engine.calculators.core",
+          "function": "cpu_gpu_performance"
+        },
+        {
+          "id": "cpu_gpu_bottleneck",
+          "name": "Cpu Gpu Bottleneck",
+          "tier": "Expert",
+          "module": "bionic_engine.calculators.core",
+          "function": "cpu_gpu_bottleneck"
+        },
+        {
+          "id": "ram_bandwidth",
+          "name": "Ram Bandwidth",
+          "tier": "Advanced",
+          "module": "bionic_engine.calculators.core",
+          "function": "ram_bandwidth"
+        },
+        {
+          "id": "vram_requirement",
+          "name": "Vram Requirement",
+          "tier": "Advanced",
+          "module": "bionic_engine.calculators.core",
+          "function": "vram_requirement"
+        },
+        {
+          "id": "power_psu",
+          "name": "Power Psu",
+          "tier": "Advanced",
+          "module": "bionic_engine.calculators.core",
+          "function": "power_psu"
+        },
+        {
+          "id": "thermal_cooling",
+          "name": "Thermal Cooling",
+          "tier": "Advanced",
+          "module": "bionic_engine.calculators.core",
+          "function": "thermal_cooling"
+        }
+      ]
+    },
+    {
+      "id": "networking_infrastructure",
+      "label": "Networking Infrastructure",
+      "calculators": [
+        {
+          "id": "subnet_cidr",
+          "name": "Subnet Cidr",
+          "tier": "Core",
+          "module": "bionic_engine.calculators.core",
+          "function": "subnet_cidr"
+        },
+        {
+          "id": "network_bandwidth",
+          "name": "Network Bandwidth",
+          "tier": "Core",
+          "module": "bionic_engine.calculators.core",
+          "function": "network_bandwidth"
+        },
+        {
+          "id": "transfer_latency",
+          "name": "Transfer Latency",
+          "tier": "Advanced",
+          "module": "bionic_engine.calculators.core",
+          "function": "transfer_latency"
+        },
+        {
+          "id": "mtu_mss",
+          "name": "Mtu Mss",
+          "tier": "Advanced",
+          "module": "bionic_engine.calculators.core",
+          "function": "mtu_mss"
+        },
+        {
+          "id": "poe_budget",
+          "name": "Poe Budget",
+          "tier": "Advanced",
+          "module": "bionic_engine.calculators.core",
+          "function": "poe_budget"
+        },
+        {
+          "id": "wifi_link_capacity",
+          "name": "Wifi Link Capacity",
+          "tier": "Expert",
+          "module": "bionic_engine.calculators.core",
+          "function": "wifi_link_capacity"
+        }
+      ]
+    },
+    {
+      "id": "storage_data",
+      "label": "Storage Data",
+      "calculators": [
+        {
+          "id": "disk_capacity",
+          "name": "Disk Capacity",
+          "tier": "Core",
+          "module": "bionic_engine.calculators.core",
+          "function": "disk_capacity"
+        },
+        {
+          "id": "raid_redundancy",
+          "name": "Raid Redundancy",
+          "tier": "Advanced",
+          "module": "bionic_engine.calculators.core",
+          "function": "raid_redundancy"
+        },
+        {
+          "id": "data_copy_time",
+          "name": "Data Copy Time",
+          "tier": "Core",
+          "module": "bionic_engine.calculators.core",
+          "function": "data_copy_time"
+        },
+        {
+          "id": "iops_throughput",
+          "name": "Iops Throughput",
+          "tier": "Advanced",
+          "module": "bionic_engine.calculators.core",
+          "function": "iops_throughput"
+        },
+        {
+          "id": "compression_efficiency",
+          "name": "Compression Efficiency",
+          "tier": "Expert",
+          "module": "bionic_engine.calculators.core",
+          "function": "compression_efficiency"
+        }
+      ]
+    },
+    {
+      "id": "ai_llm",
+      "label": "Ai Llm",
+      "calculators": [
+        {
+          "id": "llm_weight_size",
+          "name": "Llm Weight Size",
+          "tier": "Core",
+          "module": "bionic_engine.calculators.core",
+          "function": "llm_weight_size"
+        },
+        {
+          "id": "llm_vram_ram",
+          "name": "Llm Vram Ram",
+          "tier": "Advanced",
+          "module": "bionic_engine.calculators.core",
+          "function": "llm_vram_ram"
+        },
+        {
+          "id": "kv_cache",
+          "name": "Kv Cache",
+          "tier": "Advanced",
+          "module": "bionic_engine.calculators.core",
+          "function": "kv_cache"
+        },
+        {
+          "id": "context_budget",
+          "name": "Context Budget",
+          "tier": "Advanced",
+          "module": "bionic_engine.calculators.core",
+          "function": "context_budget"
+        },
+        {
+          "id": "token_api_cost",
+          "name": "Token Api Cost",
+          "tier": "Core",
+          "module": "bionic_engine.calculators.core",
+          "function": "token_api_cost"
+        },
+        {
+          "id": "quantization",
+          "name": "Quantization",
+          "tier": "Advanced",
+          "module": "bionic_engine.calculators.core",
+          "function": "quantization"
+        },
+        {
+          "id": "llm_fit_inference",
+          "name": "Llm Fit Inference",
+          "tier": "Expert",
+          "module": "bionic_engine.calculators.core",
+          "function": "llm_fit_inference"
+        }
+      ]
+    },
+    {
+      "id": "programming_software",
+      "label": "Programming Software",
+      "calculators": [
+        {
+          "id": "algorithm_complexity",
+          "name": "Algorithm Complexity",
+          "tier": "Advanced",
+          "module": "bionic_engine.calculators.core",
+          "function": "algorithm_complexity"
+        },
+        {
+          "id": "execution_time",
+          "name": "Execution Time",
+          "tier": "Advanced",
+          "module": "bionic_engine.calculators.core",
+          "function": "execution_time"
+        },
+        {
+          "id": "software_memory",
+          "name": "Software Memory",
+          "tier": "Core",
+          "module": "bionic_engine.calculators.core",
+          "function": "software_memory"
+        },
+        {
+          "id": "code_performance",
+          "name": "Code Performance",
+          "tier": "Expert",
+          "module": "bionic_engine.calculators.core",
+          "function": "code_performance"
+        },
+        {
+          "id": "serialization_size",
+          "name": "Serialization Size",
+          "tier": "Core",
+          "module": "bionic_engine.calculators.core",
+          "function": "serialization_size"
+        }
+      ]
+    },
+    {
+      "id": "cybersecurity",
+      "label": "Cybersecurity",
+      "calculators": [
+        {
+          "id": "password_key_entropy",
+          "name": "Password Key Entropy",
+          "tier": "Core",
+          "module": "bionic_engine.calculators.core",
+          "function": "password_key_entropy"
+        },
+        {
+          "id": "crypto_strength",
+          "name": "Crypto Strength",
+          "tier": "Advanced",
+          "module": "bionic_engine.calculators.core",
+          "function": "crypto_strength"
+        },
+        {
+          "id": "information_entropy",
+          "name": "Information Entropy",
+          "tier": "Advanced",
+          "module": "bionic_engine.calculators.core",
+          "function": "information_entropy"
+        },
+        {
+          "id": "risk_probability",
+          "name": "Risk Probability",
+          "tier": "Expert",
+          "module": "bionic_engine.calculators.core",
+          "function": "risk_probability"
+        }
+      ]
+    },
+    {
+      "id": "cloud_devops",
+      "label": "Cloud Devops",
+      "calculators": [
+        {
+          "id": "infrastructure_cost",
+          "name": "Infrastructure Cost",
+          "tier": "Core",
+          "module": "bionic_engine.calculators.core",
+          "function": "infrastructure_cost"
+        },
+        {
+          "id": "scaling_capacity",
+          "name": "Scaling Capacity",
+          "tier": "Expert",
+          "module": "bionic_engine.calculators.core",
+          "function": "scaling_capacity"
+        },
+        {
+          "id": "sla_availability",
+          "name": "Sla Availability",
+          "tier": "Core",
+          "module": "bionic_engine.calculators.core",
+          "function": "sla_availability"
+        },
+        {
+          "id": "docker_resources",
+          "name": "Docker Resources",
+          "tier": "Advanced",
+          "module": "bionic_engine.calculators.core",
+          "function": "docker_resources"
+        },
+        {
+          "id": "kubernetes_capacity",
+          "name": "Kubernetes Capacity",
+          "tier": "Advanced",
+          "module": "bionic_engine.calculators.core",
+          "function": "kubernetes_capacity"
+        }
+      ]
+    },
+    {
+      "id": "mathematics_scientific",
+      "label": "Mathematics Scientific",
+      "calculators": [
+        {
+          "id": "scientific_units",
+          "name": "Scientific Units",
+          "tier": "Core",
+          "module": "bionic_engine.calculators.core",
+          "function": "scientific_units"
+        },
+        {
+          "id": "statistics",
+          "name": "Statistics",
+          "tier": "Core",
+          "module": "bionic_engine.calculators.core",
+          "function": "statistics"
+        },
+        {
+          "id": "regression_correlation",
+          "name": "Regression Correlation",
+          "tier": "Advanced",
+          "module": "bionic_engine.calculators.core",
+          "function": "regression_correlation"
+        },
+        {
+          "id": "numerical_error",
+          "name": "Numerical Error",
+          "tier": "Advanced",
+          "module": "bionic_engine.calculators.core",
+          "function": "numerical_error"
+        }
+      ]
+    },
+    {
+      "id": "diagnostics_reliability",
+      "label": "Diagnostics Reliability",
+      "calculators": [
+        {
+          "id": "mtbf_mttr",
+          "name": "Mtbf Mttr",
+          "tier": "Advanced",
+          "module": "bionic_engine.calculators.core",
+          "function": "mtbf_mttr"
+        },
+        {
+          "id": "system_reliability",
+          "name": "System Reliability",
+          "tier": "Expert",
+          "module": "bionic_engine.calculators.core",
+          "function": "system_reliability"
+        },
+        {
+          "id": "system_utilization",
+          "name": "System Utilization",
+          "tier": "Advanced",
+          "module": "bionic_engine.calculators.core",
+          "function": "system_utilization"
+        },
+        {
+          "id": "log_anomaly_statistics",
+          "name": "Log Anomaly Statistics",
+          "tier": "Expert",
+          "module": "bionic_engine.calculators.core",
+          "function": "log_anomaly_statistics"
+        }
+      ]
+    },
+    {
+      "id": "electronics_low_level",
+      "label": "Electronics Low Level",
+      "calculators": [
+        {
+          "id": "number_systems",
+          "name": "Number Systems",
+          "tier": "Core",
+          "module": "bionic_engine.calculators.core",
+          "function": "number_systems"
+        },
+        {
+          "id": "digital_units",
+          "name": "Digital Units",
+          "tier": "Core",
+          "module": "bionic_engine.calculators.core",
+          "function": "digital_units"
+        },
+        {
+          "id": "frequency_period",
+          "name": "Frequency Period",
+          "tier": "Core",
+          "module": "bionic_engine.calculators.core",
+          "function": "frequency_period"
+        },
+        {
+          "id": "ohms_law",
+          "name": "Ohms Law",
+          "tier": "Core",
+          "module": "bionic_engine.calculators.core",
+          "function": "ohms_law"
+        }
+      ]
+    }
+  ]
+}
