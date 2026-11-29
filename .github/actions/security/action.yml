@@ -1,0 +1,50 @@
+name: 'Security Scanning'
+description: 'Configure security scanning with Bandit, Safety, Semgrep'
+inputs:
+  scan-src:
+    required: false
+    default: 'src/'
+  scan-requirements:
+    required: false
+    default: 'requirements.txt'
+  fail-on-vulnerability:
+    required: false
+    default: 'true'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Configure Security Scanning
+      shell: bash
+      run: |
+        echo "Security Scanning Configuration:"
+        echo ""
+        echo "Tools:"
+        echo "  - Bandit: Python security linter"
+        echo "  - Safety: Dependency vulnerability scanner"
+        echo "  - Semgrep: Static code analysis"
+        echo ""
+        echo "Scan targets:"
+        echo "  - Source: ${{ inputs.scan-src }}"
+        echo "  - Requirements: ${{ inputs.scan-requirements }}"
+        echo ""
+        echo "Settings:"
+        echo "  - Fail on vulnerability: ${{ inputs.fail-on-vulnerability }}"
+        echo "  - Low severity: warn"
+        echo "  - High severity: fail"
+        echo "  - Critical severity: fail"
+      timeout-minutes: 1
+
+    - name: Security Check
+      shell: bash
+      run: |
+        echo "Security check configuration:"
+        echo "  - Bandit scan for security issues"
+        echo "  - Safety check for vulnerable dependencies"
+        echo "  - Semgrep scan for code vulnerabilities"
+        echo ""
+        echo "Example commands:"
+        echo "  bandit -r src/ -ll"
+        echo "  safety check -r requirements.txt"
+        echo "  semgrep --config auto ."
+      timeout-minutes: 1

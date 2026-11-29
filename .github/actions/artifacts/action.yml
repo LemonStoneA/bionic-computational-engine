@@ -1,0 +1,47 @@
+name: 'Artifact Management'
+description: 'Configure artifact upload and management'
+inputs:
+  retention-days:
+    required: false
+    default: '7'
+  compression:
+    required: false
+    default: 'zip'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Configure Artifacts
+      shell: bash
+      run: |
+        echo "Artifact Management Configuration:"
+        echo ""
+        echo "Artifacts:"
+        echo "  - python-package (dist/)"
+        echo "  - documentation (docs/_build/html/)"
+        echo "  - coverage reports"
+        echo ""
+        echo "Settings:"
+        echo "  - Retention: ${{ inputs.retention-days }} days"
+        echo "  - Compression: ${{ inputs.compression }}"
+        echo ""
+        echo "Artifact tools:"
+        echo "  - actions/upload-artifact for uploading"
+        echo "  - actions/download-artifact for downloading"
+        echo "  - Compression: zip/tar.gz"
+      timeout-minutes: 1
+
+    - name: Artifact Upload
+      shell: bash
+      run: |
+        echo "Artifact upload configuration:"
+        echo "  - Upload dist/ as python-package"
+        echo "  - Upload docs/ as documentation"
+        echo "  - Upload coverage reports"
+        echo ""
+        echo "Example upload command:"
+        echo "  actions/upload-artifact@v4"
+        echo "    name: python-package"
+        echo "    path: dist/"
+        echo "    retention-days: 7"
+      timeout-minutes: 1

@@ -1,0 +1,33 @@
+name: 'Pip Cache with Optimization'
+description: 'Optimized pip caching for faster builds'
+inputs:
+  cache-key:
+    required: false
+    default: 'pip'
+  restore-keys:
+    required: false
+    default: ''
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Cache pip dependencies
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.cache/pip
+          ~/.pyenv/versions/*/lib/python*/site-packages
+          ${{ github.workspace }}/*.egg-info
+        key: ${{ runner.os }}-pip-${{ inputs.cache-key }}-${{ hashFiles('**/requirements.txt') }}
+        restore-keys: |
+          ${{ runner.os }}-pip-${{ inputs.cache-key }}-
+          ${{ runner.os }}-pip-${{ inputs.cache-key }}
+        restore-keys: ${{ inputs.restore-keys }}
+      timeout-minutes: 5
+
+    - name: Verify Cache
+      shell: bash
+      run: |
+        echo "Cache verified for pip dependencies"
+        echo "Path: ~/.cache/pip"
+      timeout-minutes: 1

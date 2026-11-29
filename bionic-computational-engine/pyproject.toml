@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bionic-computational-engine"
+version = "2.0.0"
+description = "Local-first modular computational engine for Bionic Agent"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+bionic-calc = "bionic_engine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["bionic_engine*"]

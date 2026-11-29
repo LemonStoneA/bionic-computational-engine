@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "nvidia-app": {
+      "url": "http://127.0.0.1:13508/mcp",
+      "type": "streamableHttp"
+    }
+  }
+}

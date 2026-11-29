@@ -1,0 +1,50 @@
+name: 'Linting Configuration'
+description: 'Configure linting with flake8 and other tools'
+inputs:
+  max-line-length:
+    required: false
+    default: '127'
+  max-complexity:
+    required: false
+    default: '10'
+  ignore-errors:
+    required: false
+    default: 'false'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Configure Linting
+      shell: bash
+      run: |
+        echo "Linting Configuration:"
+        echo ""
+        echo "Tools:"
+        echo "  - flake8 for Python code quality"
+        echo "  - black for code formatting"
+        echo "  - isort for import sorting"
+        echo ""
+        echo "Settings:"
+        echo "  - Max line length: ${{ inputs.max-line-length }} chars"
+        echo "  - Max complexity: ${{ inputs.max-complexity }}"
+        echo "  - Ignore errors: ${{ inputs.ignore-errors }}"
+        echo ""
+        echo "Linting rules:"
+        echo "  - E9: Syntax errors"
+        echo "  - F63: Multiple exceptions"
+        echo "  - F7: Undefined local"
+        echo "  - F82: Undefined name"
+      timeout-minutes: 1
+
+    - name: Lint Check
+      shell: bash
+      run: |
+        echo "Linting check configuration:"
+        echo "  - Check syntax errors"
+        echo "  - Check undefined names"
+        echo "  - Check complexity"
+        echo "  - Check line length"
+        echo ""
+        echo "Example flake8 command:"
+        echo "  flake8 . --max-line-length=127 --max-complexity=10"
+      timeout-minutes: 1

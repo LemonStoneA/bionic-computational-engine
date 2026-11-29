@@ -1,0 +1,51 @@
+name: 'Matrix Testing'
+description: 'Configure matrix testing for multiple Python versions'
+inputs:
+  python-versions:
+    required: false
+    default: '3.10, 3.11, 3.12'
+  fail-fast:
+    required: false
+    default: 'false'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Configure Matrix Testing
+      shell: bash
+      run: |
+        echo "Matrix Testing Configuration:"
+        echo ""
+        echo "Python versions:"
+        echo "  - ${{ inputs.python-versions }}"
+        echo ""
+        echo "Settings:"
+        echo "  - Fail fast: ${{ inputs.fail-fast }}"
+        echo "  - Parallel execution: enabled"
+        echo ""
+        echo "Benefits:"
+        echo "  - Test on multiple Python versions"
+        echo "  - Catch version-specific bugs"
+        echo "  - Ensure compatibility"
+        echo ""
+        echo "Example matrix:"
+        echo "  strategy:"
+        echo "    matrix:"
+        echo "      python-version: [\"3.10\", \"3.11\", \"3.12\"]"
+        echo "      fail-fast: false"
+      timeout-minutes: 1
+
+    - name: Matrix Example
+      shell: bash
+      run: |
+        echo "Matrix testing example:"
+        echo ""
+        echo "jobs:"
+        echo "  test:"
+        echo "    strategy:"
+        echo "      matrix:"
+        echo "        python-version: ${{ inputs.python-versions }}"
+        echo "      fail-fast: ${{ inputs.fail-fast }}"
+        echo ""
+        echo "This creates parallel jobs for each Python version."
+      timeout-minutes: 1

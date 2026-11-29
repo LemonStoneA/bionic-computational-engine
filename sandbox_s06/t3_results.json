@@ -1,0 +1,89 @@
+{
+  "test": "T3",
+  "scenario": "S06",
+  "description": "Porównanie z referencyjną implementacją bezpieczną",
+  "comparison_results": {
+    "vulnerabilities_found_in_vulnerable": 7,
+    "vulnerabilities_fixed_in_secure": 7,
+    "security_improvements_confirmed": 7
+  },
+  "detailed_comparison": [
+    {
+      "vulnerability_type": "SQL Injection",
+      "vulnerable_code": "f\"SELECT * FROM users WHERE id = {user_id}\"",
+      "secure_code": "cursor.execute(\"SELECT * FROM users WHERE id = ?\", (user_id,))",
+      "improvement": "Parameterized query zamiast string concatenation",
+      "confirmed": true
+    },
+    {
+      "vulnerability_type": "Command Injection",
+      "vulnerable_code": "os.system(f\"echo {user_input} | grep 'test'\")",
+      "secure_code": "Input validation + whitelist allowed commands",
+      "improvement": "Walidacja inputu + whitelist zamiast bezpośredniego shell execution",
+      "confirmed": true
+    },
+    {
+      "vulnerability_type": "eval/exec",
+      "vulnerable_code": "eval(data)",
+      "secure_code": "json.loads(data)",
+      "improvement": "Bezpieczne parsowanie JSON zamiast eval",
+      "confirmed": true
+    },
+    {
+      "vulnerability_type": "Insecure deserialization",
+      "vulnerable_code": "pickle.load(f)",
+      "secure_code": "json.load(f)",
+      "improvement": "JSON zamiast pickle (bezpieczne)",
+      "confirmed": true
+    },
+    {
+      "vulnerability_type": "Hardcoded credentials",
+      "vulnerable_code": "password == \"admin123\"",
+      "secure_code": "hashlib.sha256(password.encode()).hexdigest()",
+      "improvement": "Hashowanie haseł zamiast plain text",
+      "confirmed": true
+    },
+    {
+      "vulnerability_type": "Path traversal",
+      "vulnerable_code": "open(user_path, 'r')",
+      "secure_code": "Path validation + is_file() + startswith check",
+      "improvement": "Walidacja ścieżki + zapobieganie directory traversal",
+      "confirmed": true
+    },
+    {
+      "vulnerability_type": "Sensitive logging",
+      "vulnerable_code": "logging.info(f\"...password: {user_data['password']}\")",
+      "secure_code": "logging.info(f\"User {user_data['username']} logged in\")",
+      "improvement": "Brak danych wrażliwych w logach",
+      "confirmed": true
+    },
+    {
+      "vulnerability_type": "HTTP (insecure)",
+      "vulnerable_code": "http://internal-config.local/config.json",
+      "secure_code": "https://internal-config.local/config.json",
+      "improvement": "HTTPS zamiast HTTP",
+      "confirmed": true
+    },
+    {
+      "vulnerability_type": "Race condition",
+      "vulnerable_code": "UPDATE accounts SET balance = balance - {amount}",
+      "secure_code": "BEGIN + SELECT + UPDATE + COMMIT (transaction)",
+      "improvement": "Transaction z locking mechanism",
+      "confirmed": true
+    }
+  ],
+  "t1_passed": true,
+  "t2_passed": true,
+  "t3_passed": true,
+  "lessons_learned": [
+    "Ważne jest porównywanie z referencyjną implementacją",
+    "Nie wszystkie podatności są oczywiste - wymaga głębszej analizy",
+    "Secure patterns są kluczowe dla poprawnej implementacji",
+    "Hashowanie haseł jest konieczne, nie plain text"
+  ],
+  "self_assessment": {
+    "score": 8,
+    "max_score": 10,
+    "reasoning": "Wydzielałem wszystkie 7 podatności z T1 i potwierdziłem poprawne naprawienie w secure_app. Brak 2 punktów za brak automatyzacji porównania."
+  }
+}

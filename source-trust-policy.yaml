@@ -1,0 +1,74 @@
+version: "1.0"
+policy_name: "Source Trust Policy"
+
+trust_tiers:
+  tier_1_authoritative:
+    weight: 1.0
+    description: "Oficjalna dokumentacja techniczna, specyfikacje RFC, repozytoria źródłowe twórców, wyniki własnych testów praktycznych."
+    examples:
+      - "docs.python.org"
+      - "github.com (oficjalne organizacje)"
+      - "local_practical_test_verified"
+      - "sandbox/python-sandbox-config/sandbox-verification.py"
+
+  tier_2_reputable_community:
+    weight: 0.75
+    description: "Uznane publikacje inżynieryjne, zweryfikowane wątki techniczne z powtarzalnymi przykładami."
+    requires_cross_check: true
+
+  tier_3_unverified_secondary:
+    weight: 0.4
+    description: "Blogi ogólne, posty na forach bez dowodów, niepotwierdzone streszczenia."
+    requires_cross_check: true
+    allow_without_practical_test: false
+
+  tier_4_untrusted:
+    weight: 0.0
+    description: "Źródła sprzeczne z dokumentacją, halucynacje bez cytowań, strony niskiej jakości."
+    action: "reject"
+
+verification_rules:
+  minimum_sources_for_non_tier1: 2
+  require_publication_or_access_date: true
+  require_version_match: true
+  conflict_handling: "escalate_to_user_with_side_by_side_evidence"
+  
+python_sandbox_verification:
+  enabled: true
+  verification_script: "sandbox/python-sandbox-config/sandbox-verification.py"
+  required_version: "3.10+"
+  allowed_modules:
+    - os
+    - sys
+    - json
+    - re
+    - math
+    - datetime
+    - collections
+    - pathlib
+    - hashlib
+    - base64
+    - tempfile
+    - shutil
+    - zipfile
+    - csv
+    - configparser
+  restricted_modules:
+    - subprocess
+    - socket
+    - ssl
+    - ftplib
+    - smtplib
+    - poplib
+    - imaplib
+    - telnetlib
+    - pickle
+    - marshal
+    - ctypes
+    - shelve
+    - sqlite3
+    - pymysql
+    - mysql.connector
+    - psycopg2
+    - requests
+    - urllib.request

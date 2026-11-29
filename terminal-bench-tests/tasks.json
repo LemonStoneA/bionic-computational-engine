@@ -1,0 +1,145 @@
+{
+  "test_suite": "terminal-bench",
+  "version": "1.0",
+  "total_tasks": 89,
+  "categories": [
+    "file_management",
+    "process_management",
+    "package_management",
+    "scripting",
+    "system_operations",
+    "debugging"
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "category": "file_management",
+      "name": "Create directory structure",
+      "description": "Stwórz strukturę katalogów dla projektu Python",
+      "commands": [
+        "mkdir -p project/src",
+        "mkdir -p project/tests",
+        "mkdir -p project/data"
+      ],
+      "expected_result": "Struktura katalogów utworzona",
+      "difficulty": "easy"
+    },
+    {
+      "id": 2,
+      "category": "file_management",
+      "name": "Create and edit text file",
+      "description": "Stwórz plik tekstowy i edytuj go",
+      "commands": [
+        "echo 'Hello World' > test.txt",
+        "echo 'Second line' >> test.txt",
+        "sed -i 's/Hello/Hi/' test.txt"
+      ],
+      "expected_result": "Plik test.txt zawiera 'Hi World' i 'Second line'",
+      "difficulty": "easy"
+    },
+    {
+      "id": 3,
+      "category": "file_management",
+      "name": "Copy and move files",
+      "description": "Skopiuj i przenieś pliki",
+      "commands": [
+        "cp source.txt backup.txt",
+        "mv backup.txt /tmp/",
+        "ls source.txt"
+      ],
+      "expected_result": "source.txt istnieje, backup.txt w /tmp/",
+      "difficulty": "easy"
+    },
+    {
+      "id": 4,
+      "category": "file_management",
+      "name": "File permissions",
+      "description": "Zarządzaj uprawnieniami do plików",
+      "commands": [
+        "touch secret.txt",
+        "chmod 600 secret.txt",
+        "ls -l secret.txt"
+      ],
+      "expected_result": "Uprawnienia: -rw-------",
+      "difficulty": "medium"
+    },
+    {
+      "id": 5,
+      "category": "file_management",
+      "name": "Search in files",
+      "description": "Szukaj tekstu w plikach",
+      "commands": [
+        "echo 'apple banana cherry' > fruits.txt",
+        "grep 'banana' fruits.txt",
+        "grep -v 'banana' fruits.txt"
+      ],
+      "expected_result": "Pierwsze grep: banana, drugie: apple i cherry",
+      "difficulty": "medium"
+    },
+    {
+      "id": 6,
+      "category": "process_management",
+      "name": "Start and stop process",
+      "description": "Uruchom i zatrzymaj proces w tle",
+      "commands": [
+        "python -c 'import time; time.sleep(10)' &",
+        "jobs",
+        "kill %1"
+      ],
+      "expected_result": "Proces uruchomiony i zatrzymany",
+      "difficulty": "medium"
+    },
+    {
+      "id": 7,
+      "category": "process_management",
+      "name": "Monitor processes",
+      "description": "Monitoruj procesy i zasoby",
+      "commands": [
+        "ps aux | grep python",
+        "top -bn1 | head -20",
+        "ps -ef | wc -l"
+      ],
+      "expected_result": "Lista procesów Python",
+      "difficulty": "medium"
+    },
+    {
+      "id": 8,
+      "category": "process_management",
+      "name": "Background jobs",
+      "description": "Praca z procesami w tle",
+      "commands": [
+        "sleep 100 &",
+        "sleep 200 &",
+        "jobs -l"
+      ],
+      "expected_result": "Dwa procesy w tle z PID",
+      "difficulty": "easy"
+    },
+    {
+      "id": 9,
+      "category": "package_management",
+      "name": "Install package",
+      "description": "Zainstaluj pakiet Python",
+      "commands": [
+        "pip install requests",
+        "pip show requests",
+        "python -c 'import requests; print(requests.__version__)'"
+      ],
+      "expected_result": "Pakiet zainstalowany, wersja wyświetlona",
+      "difficulty": "easy"
+    },
+    {
+      "id": 10,
+      "category": "package_management",
+      "name": "Update packages",
+      "description": "Aktualizuj pakiety",
+      "commands": [
+        "pip list",
+        "pip install --upgrade pip",
+        "pip --version"
+      ],
+      "expected_result": "Pip zaktualizowany",
+      "difficulty": "easy"
+    },
+    {
+      "id":

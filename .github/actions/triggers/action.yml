@@ -1,0 +1,53 @@
+name: 'Workflow Triggers'
+description: 'Configure workflow triggers and events'
+inputs:
+  push-branches:
+    required: false
+    default: 'main, master, develop'
+  pr-branches:
+    required: false
+    default: 'main, master'
+  schedule:
+    required: false
+    default: '0 0 * * *'
+  manual:
+    required: false
+    default: 'true'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Configure Triggers
+      shell: bash
+      run: |
+        echo "Workflow Triggers Configuration:"
+        echo ""
+        echo "Push triggers:"
+        echo "  - Branches: ${{ inputs.push-branches }}"
+        echo ""
+        echo "Pull Request triggers:"
+        echo "  - Branches: ${{ inputs.pr-branches }}"
+        echo ""
+        echo "Schedule:"
+        echo "  - Cron: ${{ inputs.schedule }}"
+        echo "  - Time: Daily at 00:00"
+        echo ""
+        echo "Manual trigger:"
+        echo "  - Enabled: ${{ inputs.manual }}"
+        echo "  - Use: workflow_dispatch"
+      timeout-minutes: 1
+
+    - name: Trigger Examples
+      shell: bash
+      run: |
+        echo "Trigger examples:"
+        echo ""
+        echo "1. Push to main:"
+        echo "   git push origin main"
+        echo ""
+        echo "2. Create PR:"
+        echo "   git push origin feature-branch"
+        echo ""
+        echo "3. Manual trigger:"
+        echo "   Go to: Actions > Run workflow"
+      timeout-minutes: 1

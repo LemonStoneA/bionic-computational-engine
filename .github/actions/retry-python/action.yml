@@ -1,0 +1,53 @@
+name: 'Python Retry Logic'
+description: 'Retry failed Python commands with exponential backoff'
+inputs:
+  max-attempts:
+    required: false
+    default: '3'
+  delay-seconds:
+    required: false
+    default: '5'
+  commands:
+    required: false
+    default: 'pip install, pytest, flake8'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Configure Retry
+      shell: bash
+      run: |
+        echo "Retry configured:"
+        echo "  Max attempts: ${{ inputs.max-attempts }}"
+        echo "  Delay: ${{ inputs.delay-seconds }} seconds"
+        echo "  Commands: ${{ inputs.commands }}"
+      timeout-minutes: 1
+
+    - name: Retry Example
+      shell: bash
+      run: |
+        # Example of retry logic in Python
+        python -c "
+import time
+import subprocess
+import sys
+
+def retry_command(cmd, max_attempts=3, delay=5):
+    for attempt in range(max_attempts):
+        try:
+            print(f'Attempt {attempt + 1}/{max_attempts}: {cmd}')
+            subprocess.run(cmd, check=True, shell=True)
+            return True
+        except subprocess.CalledProcessError as e:
+            if attempt < max_attempts - 1:
+                print(f'Failed. Retrying in {delay} seconds...')
+                time.sleep(delay)
+            else:
+                print(f'All {max_attempts} attempts failed')
+                return False
+    return True
+
+# Test retry logic
+retry_command('echo test')
+"
+      timeout-minutes: 2

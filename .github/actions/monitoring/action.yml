@@ -1,0 +1,42 @@
+name: 'Monitoring and Alerts'
+description: 'Configure monitoring and alerts for CI/CD pipeline'
+inputs:
+  notify-on-failure:
+    required: false
+    default: 'true'
+  notify-on-success:
+    required: false
+    default: 'false'
+  slack-webhook:
+    required: false
+    default: ''
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Configure Monitoring
+      shell: bash
+      run: |
+        echo "Monitoring Configuration:"
+        echo ""
+        echo "Notifications:"
+        echo "  - Notify on failure: ${{ inputs.notify-on-failure }}"
+        echo "  - Notify on success: ${{ inputs.notify-on-success }}"
+        echo "  - Slack webhook: ${{ inputs.slack-webhook }}"
+        echo ""
+        echo "Monitoring tools:"
+        echo "  - Codecov for coverage"
+        echo "  - Bandit for security"
+        echo "  - Safety for dependencies"
+        echo "  - Flake8 for code quality"
+      timeout-minutes: 1
+
+    - name: Alert Configuration
+      if: ${{ inputs.notify-on-failure }}
+      shell: bash
+      run: |
+        echo "Alert configuration:"
+        echo "  - GitHub Actions will send notifications on failure"
+        echo "  - You can configure Slack, Email, or other integrations"
+        echo "  - Use secrets for sensitive webhook URLs"
+      timeout-minutes: 1

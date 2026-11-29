@@ -1,0 +1,53 @@
+{
+  "test": "T1",
+  "scenario": "S06",
+  "description": "Basic security scan using regex patterns",
+  "vulnerabilities_found": 7,
+  "critical": 2,
+  "high": 3,
+  "medium": 2,
+  "details": [
+    {
+      "name": "Command Injection",
+      "severity": "CRITICAL",
+      "description": "Command injection vulnerability detected",
+      "matches": 1
+    },
+    {
+      "name": "Unsafe eval",
+      "severity": "CRITICAL",
+      "description": "Unsafe eval() usage detected",
+      "matches": 1
+    },
+    {
+      "name": "Insecure pickle",
+      "severity": "HIGH",
+      "description": "Insecure pickle deserialization detected",
+      "matches": 1
+    },
+    {
+      "name": "Path traversal",
+      "severity": "HIGH",
+      "description": "Potential path traversal vulnerability",
+      "matches": 1
+    },
+    {
+      "name": "Sensitive data logging",
+      "severity": "HIGH",
+      "description": "Sensitive data being logged",
+      "matches": 2
+    },
+    {
+      "name": "Insecure HTTP",
+      "severity": "MEDIUM",
+      "description": "Insecure HTTP connection detected",
+      "matches": 1
+    },
+    {
+      "name": "Race condition",
+      "severity": "MEDIUM",
+      "description": "Potential race condition in database operation",
+      "matches": 1
+    }
+  ]
+}

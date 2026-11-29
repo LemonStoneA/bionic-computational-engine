@@ -1,0 +1,26 @@
+name: 'Timeout Configuration'
+description: 'Configure timeouts for different job types'
+inputs:
+  job-type:
+    required: true
+    enum: ['test', 'security', 'build', 'lint', 'all']
+  default-timeout:
+    required: false
+    default: '10'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Configure Timeouts
+      shell: bash
+      run: |
+        echo "Job type: ${{ inputs.job-type }}"
+        echo "Default timeout: ${{ inputs.default-timeout }} minutes"
+        echo ""
+        echo "Timeout configuration:"
+        echo "  - test: 10 minutes"
+        echo "  - security: 10 minutes"
+        echo "  - build: 10 minutes"
+        echo "  - lint: 3 minutes"
+        echo "  - all: ${{ inputs.default-timeout }} minutes"
+      timeout-minutes: 1

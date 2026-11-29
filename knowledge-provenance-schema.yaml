@@ -1,0 +1,56 @@
+schema_version: "1.0"
+entity: "KnowledgeProvenance"
+required_fields:
+  - record_id
+  - created_at_utc
+  - updated_at_utc
+  - author_agent
+  - verification_status
+  - sources
+  - evidence_summary
+  - practical_test
+  - sandbox_verification
+
+field_definitions:
+  record_id:
+    type: "string"
+    pattern: "^KVE-[0-9]{8}-[0-9]{4}$"
+  verification_status:
+    type: "enum"
+    allowed: ["draft", "pending_verification", "verified", "deprecated", "rejected"]
+  sources:
+    type: "array"
+    min_items: 1
+    item_schema:
+      uri_or_reference: "string"
+      source_type: "enum[official_doc, repo, local_test, community, user_input]"
+      trust_tier: "enum[tier_1_authoritative, tier_2_reputable_community, tier_3_unverified_secondary]"
+      accessed_at_utc: "string (ISO-8601)"
+      software_version: "string"
+  practical_test:
+    type: "object"
+    required:
+      - executed
+      - environment_summary
+      - outcome
+    fields:
+      executed: "boolean"
+      environment_summary: "string"
+      command_or_method: "string"
+      outcome: "enum[passed, failed, not_applicable, pending]"
+      raw_evidence_ref: "string"
+  sandbox_verification:
+    type: "object"
+    required:
+      - python_version
+      - sandbox_available
+      - verification_passed
+    fields:
+      python_version: "string"
+      sandbox_available: "boolean"
+      verification_passed: "boolean"
+      verification_script: "string"
+      allowed_modules_count: "integer"
+      restricted_modules_count: "integer"
+      execution_time_ms: "integer"
+<EOF>

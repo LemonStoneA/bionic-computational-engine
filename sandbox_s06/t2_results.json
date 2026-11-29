@@ -1,0 +1,8 @@
+{
+  "test": "T2",
+  "scenario": "S06",
+  "description": "Deep security analysis with business context",
+  "functions_analyzed": 10,
+  "business_issues_found": 4,
+  "recommendations": 10
+}

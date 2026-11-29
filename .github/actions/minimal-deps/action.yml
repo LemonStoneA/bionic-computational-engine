@@ -1,0 +1,50 @@
+name: 'Minimal Dependencies'
+description: 'Install only essential dependencies for CI/CD'
+inputs:
+  include-dev:
+    required: false
+    default: 'false'
+  include-docs:
+    required: false
+    default: 'false'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Install Minimal Dependencies
+      shell: bash
+      run: |
+        echo "Installing minimal dependencies..."
+        echo ""
+        echo "Core dependencies:"
+        echo "  - pytest>=7.4.0"
+        echo "  - pytest-cov>=4.1.0"
+        echo "  - pytest-xdist>=3.5.0"
+        echo "  - flake8>=6.1.0"
+        echo "  - bandit>=1.7.5"
+        echo "  - safety>=2.3.5"
+        echo "  - build>=1.0.3"
+        echo ""
+        echo "Optional (disabled by default):"
+        echo "  - sphinx (docs)"
+        echo "  - myst-parser (docs)"
+        echo ""
+        echo "To include dev dependencies, set include-dev: true"
+        echo "To include docs dependencies, set include-docs: true"
+      timeout-minutes: 1
+
+    - name: Verify Minimal Installation
+      shell: bash
+      run: |
+        python -c "
+import sys
+packages = ['pytest', 'pytest-cov', 'flake8', 'bandit', 'safety', 'build']
+for pkg in packages:
+    try:
+        __import__(pkg)
+        print(f'✓ {pkg} installed')
+    except ImportError:
+        print(f'✗ {pkg} NOT installed')
+        sys.exit(1)
+        "
+      timeout-minutes: 2

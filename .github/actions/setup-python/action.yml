@@ -1,0 +1,16 @@
+name: 'Setup Python with pip cache'
+description: 'Setup Python with pip cache'
+
+inputs:
+  python-version:
+    description: 'Python version'
+    default: '3.11'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+        cache: 'pip'

@@ -1,0 +1,38 @@
+name: 'Job Separation Configuration'
+description: 'Configure job separation for better CI/CD performance'
+inputs:
+  parallel-jobs:
+    required: false
+    default: 'true'
+  max-concurrent:
+    required: false
+    default: '3'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Configure Job Separation
+      shell: bash
+      run: |
+        echo "Job Separation Configuration:"
+        echo ""
+        echo "Jobs:"
+        echo "  1. test - Testy jednostkowe (pytest)"
+        echo "  2. security - Skanowanie bezpieczeństwa (bandit, safety)"
+        echo "  3. build - Budowanie pakietu"
+        echo "  4. docs - Dokumentacja (opcjonalne)"
+        echo ""
+        echo "Configuration:"
+        echo "  - Parallel jobs: ${{ inputs.parallel-jobs }}"
+        echo "  - Max concurrent: ${{ inputs.max-concurrent }}"
+        echo ""
+        echo "Dependencies:"
+        echo "  - security needs: test"
+        echo "  - build needs: test, security"
+        echo "  - docs needs: test, security"
+        echo ""
+        echo "Benefits:"
+        echo "  - Faster CI/CD (parallel execution)"
+        echo "  - Better resource utilization"
+        echo "  - Easier debugging (isolated jobs)"
+      timeout-minutes: 1

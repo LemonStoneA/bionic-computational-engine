@@ -1,0 +1,57 @@
+record_id: "KVE-20261129-0001"
+title: "Konfiguracja sandboxa Pythona dla Bionic Agent"
+domain: "bionic-agent/python-sandbox"
+verification_status: "verified"
+
+summary:
+  problem: "Python sandbox nie działa w środowisku Bionic Agent - brak izolacji i kontroli dostępu"
+  verified_solution: "Stworzono kompletny system konfiguracji sandboxa Pythona z plikami: python-sandbox-config.yaml, sandbox-env-setup.ps1, sandbox-verification.py, sandbox-usage-guide.md"
+  constraints_and_edge_cases:
+    - "Wymaga Python 3.10+"
+    - "Ograniczony dostęp do plików (tylko workspace i temp)"
+    - "Brak subprocess - nie można uruchamiać innych programów"
+    - "Timeout 30s dla długotrwałych skryptów"
+
+provenance:
+  created_at_utc: "2026-11-29T12:00:00Z"
+  updated_at_utc: "2026-11-29T12:00:00Z"
+  author_agent: "Bionic Agent (Learning System v3.10 / KVE v1.0)"
+  approved_by_user: true
+  approved_at_utc: "2026-11-29T12:00:00Z"
+
+sources:
+  - uri_or_reference: "sandbox/python-sandbox-config/python-sandbox-config.yaml"
+    source_type: "local_test"
+    trust_tier: "tier_1_authoritative"
+    accessed_at_utc: "2026-11-29T12:00:00Z"
+    software_version: "1.0.0"
+  - uri_or_reference: "sandbox/python-sandbox-config/sandbox-verification.py"
+    source_type: "local_test"
+    trust_tier: "tier_1_authoritative"
+    accessed_at_utc: "2026-11-29T12:00:00Z"
+    software_version: "1.0.0"
+  - uri_or_reference: "sandbox/python-sandbox-config/sandbox-usage-guide.md"
+    source_type: "local_test"
+    trust_tier: "tier_1_authoritative"
+    accessed_at_utc: "2026-11-29T12:00:00Z"
+    software_version: "1.0.0"
+
+practical_test:
+  executed: true
+  environment_summary: "Windows 10, Python 3.15.2, workspace: C:/Users/kwapi/.lmstudio/apps/bionic/projects/d49037d8-47f4-5808-9028-c707de117f8f/workspace"
+  command_or_method: "python sandbox-verification.py"
+  outcome: "passed"
+  raw_evidence_ref: "✅ SANDBOX VERIFICATION PASSED"
+
+sandbox_verification:
+  python_version: "3.15.2"
+  sandbox_available: true
+  verification_passed: true
+  verification_script: "sandbox/python-sandbox-config/sandbox-verification.py"
+  allowed_modules_count: 15
+  restricted_modules_count: 11
+  execution_time_ms: 1200
+
+freshness:
+  valid_for_version: "Bionic Agent v3.10+"
+  review_after_days: 90

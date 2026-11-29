@@ -1,0 +1,32 @@
+name: 'Retry Failed Steps'
+description: 'Add retry logic for flaky tests and operations'
+inputs:
+  max-attempts:
+    required: false
+    default: '3'
+  retry-on-error:
+    required: false
+    default: 'true'
+  delay-seconds:
+    required: false
+    default: '10'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Configure Retry
+      shell: bash
+      run: |
+        echo "Retry configured with max-attempts: ${{ inputs.max-attempts }}"
+        echo "Retry on error: ${{ inputs.retry-on-error }}"
+        echo "Delay between retries: ${{ inputs.delay-seconds }} seconds"
+      timeout-minutes: 1
+
+    - name: Retry Logic
+      if: failure()
+      shell: bash
+      run: |
+        echo "Previous attempt failed. Retrying..."
+        echo "This is a composite action for retry logic."
+        echo "For actual retries, use 'retry-action' from marketplace."
+      timeout-minutes: 1
