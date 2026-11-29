@@ -1,0 +1,29 @@
+{
+  "engine": {
+    "version": "2.0.0",
+    "path": "../bionic-computational-engine/bionic_engine"
+  },
+  "categories": [
+    "hardware_performance",
+    "networking_infrastructure", 
+    "storage_data",
+    "ai_llm",
+    "programming_software",
+    "cybersecurity",
+    "cloud_devops",
+    "mathematics_scientific",
+    "diagnostics_reliability",
+    "electronics_low_level"
+  ],
+  "test_modes": {
+    "discovery": true,
+    "accuracy": true,
+    "precision": true,
+    "boundaries": true,
+    "validation": true,
+    "errors": true,
+    "units": true
+  },
+  "output_dir": "reports",
+  "parallel_workers": 4
+}
