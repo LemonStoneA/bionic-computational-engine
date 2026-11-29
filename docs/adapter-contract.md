@@ -1,1 +1,0 @@
-adapter_contract_content_here
